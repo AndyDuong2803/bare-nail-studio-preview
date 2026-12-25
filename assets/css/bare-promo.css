@@ -1,0 +1,78 @@
+/* HOLIDAY PROMO START */
+.bare-promo, .bare-promo * { box-sizing: border-box; }
+.bare-promo[hidden] { display: none !important; }
+body.bare-promo-lock { overflow: hidden !important; }
+
+.bare-promo {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  background: rgb(11 12 12 / 76%);
+  font: 400 16px/1.55 Inter, system-ui, sans-serif;
+}
+
+.bare-promo__dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: min(920px, 100%);
+  height: min(600px, 100%);
+  overflow: hidden;
+  background: #f5efe7;
+  color: #372d24;
+}
+
+.bare-promo__visual { position: relative; min-width: 0; min-height: 0; background: #d2c1af; }
+.bare-promo__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 56%; }
+.bare-promo__copy { align-self: center; min-width: 0; padding: 64px 48px 40px; }
+.bare-promo__copy p { margin: 0; }
+.bare-promo__copy .bare-promo__kicker { font-size: 12px; font-weight: 650; letter-spacing: .15em; }
+.bare-promo__copy h2 { margin: 10px 0 18px; color: #372d24; font: 400 68px/.92 Judson, Georgia, serif; letter-spacing: -.035em; }
+.bare-promo__copy .bare-promo__treatments { margin-top: 18px; padding-block: 12px; border-block: 1px solid #b1a193; font-size: 14px; }
+
+.bare-promo__copy a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 0 34px;
+  border: 1px solid #0b0c0c;
+  background: #0b0c0c;
+  color: #f5efe7;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+.bare-promo__copy a:hover { background: #372d24; }
+
+.bare-promo__close {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: #0b0c0c;
+  color: #f5efe7;
+  font: 400 32px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.bare-promo__close:hover { background: #372d24; }
+.bare-promo :is(a, button):focus-visible { outline: 2px solid #0b0c0c; outline-offset: 3px; box-shadow: 0 0 0 5px #f5efe7; }
+
+@media (max-width: 700px) {
+  .bare-promo__dialog { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: min(720px, 100%); }
+  .bare-promo__copy { padding: 18px 22px 22px; }
+  .bare-promo__copy h2 { margin: 6px 0 10px; font-size: clamp(34px, 11vw, 48px); }
+  .bare-promo__copy p { font-size: 14px; }
+  .bare-promo__copy .bare-promo__treatments { margin-top: 10px; padding-block: 8px; font-size: 13px; }
+  .bare-promo__copy a { width: 100%; margin-top: 14px; }
+}
+/* HOLIDAY PROMO END */
