@@ -133,7 +133,21 @@
 
     // Never show the popup before its stylesheet has arrived.
     const style = document.querySelector("link[data-bare-promo-style]");
-    const schedule = () => window.setTimeout(show, config.delayMs);
+    // On the home page the popup waits until the visitor has scrolled past the first screen.
+    const hero = document.querySelector('body[data-lux="home"] .lux-hero');
+    const showPastHero = () => {
+      if (hero.getBoundingClientRect().bottom > 0) return;
+      window.removeEventListener("scroll", showPastHero);
+      show();
+    };
+    const schedule = () => {
+      if (!hero) {
+        window.setTimeout(show, config.delayMs);
+        return;
+      }
+      window.addEventListener("scroll", showPastHero, { passive: true });
+      showPastHero();
+    };
     if (style.sheet) schedule();
     else style.addEventListener("load", schedule, { once: true });
   };

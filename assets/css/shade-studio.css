@@ -1,0 +1,127 @@
+/* First screen: a photo of our work whose polish colour can be tried on. Phones stack; wide screens split. */
+.lux-hero {
+  --shade-tint: #240a10;
+  --shade-chip: #5c1322;
+  --shade-line: #e7a9ae;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background: var(--shade-tint);
+  transition: background-color 600ms ease;
+}
+.lux-hero[data-shade="blush"] { --shade-tint: #25151a; --shade-chip: #6b3743; --shade-line: #efb6c0; }
+.lux-hero[data-shade="nude"] { --shade-tint: #221912; --shade-chip: #5c4132; --shade-line: #d9b39a; }
+.lux-hero[data-shade="plum"] { --shade-tint: #1d0b18; --shade-chip: #552043; --shade-line: #d49ac0; }
+.lux-hero[data-shade="navy"] { --shade-tint: #0a1024; --shade-chip: #1f3166; --shade-line: #a9bbea; }
+.lux-hero[data-shade="black"] { --shade-tint: #0b0c0c; --shade-chip: #34302f; --shade-line: #d2c1af; }
+.lux-hero[data-shade="white"] { --shade-tint: #1e1c1a; --shade-chip: #4a4541; --shade-line: #f5efe7; }
+.lux-hero[data-shade="green"] { --shade-tint: #08190f; --shade-chip: #17503a; --shade-line: #9fd3b8; }
+
+.shade-photo { position: relative; flex: none; height: 53svh; min-width: 0; overflow: hidden; }
+.shade-photo :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 47%; }
+/* Keeps the transparent header readable over the pale table top. */
+.shade-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(rgb(11 12 12 / 88%), rgb(11 12 12 / 76%) 64px, transparent);
+}
+
+.shade-panel { min-width: 0; padding: 4px var(--lux-gutter) max(26px, env(safe-area-inset-bottom)); }
+.shade-copy { container-type: inline-size; display: flex; flex-direction: column; }
+/* Phone order: colours right under the photo, then the name, the line and the buttons. */
+.lux-hero h1 { order: -1; }
+.shade-copy > p { max-width: 34ch; font-size: .9rem; line-height: 1.4; }
+
+.lux-hero h1 {
+  position: relative;
+  width: fit-content;
+  margin-block: 6px 22px;
+  color: var(--secondary);
+  font-size: min(19.5cqw, 7.4svh);
+  line-height: .74;
+  letter-spacing: -.046em;
+  white-space: nowrap;
+}
+.lux-hero h1 span { display: block; }
+.lux-hero h1 span:first-child { font-size: 1.79em; line-height: .8; }
+.lux-hero h1 span + span { margin-top: .14em; }
+.lux-hero h1 svg { position: absolute; width: 83%; height: .16em; inset: auto auto -.23em 0; overflow: visible; }
+.lux-hero h1 path { fill: none; stroke: var(--shade-line); stroke-width: 4; stroke-linecap: round; transition: stroke 600ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .lux-hero h1 path { animation: lux-ink 900ms ease-out; }
+}
+@keyframes lux-ink {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+.lux-hero-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.lux-hero-actions .lux-button { padding-inline: .7em; }
+
+/* Colour row. It keeps its space while the script loads, so nothing jumps. */
+.shade-row { order: -2; min-width: 0; margin: 0 calc(4px - var(--lux-gutter)) 4px; padding: 0; border: 0; text-align: center; visibility: hidden; }
+.shade-row.is-ready { visibility: visible; }
+.shade-row[hidden] { display: none; }
+.shade-row legend { float: left; width: 100%; padding: 6px 0 0; color: var(--primary); font-size: .7rem; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; }
+.shade-list { clear: both; display: flex; justify-content: center; padding-top: 4px; }
+.shade { position: relative; flex: 0 0 44px; height: 64px; cursor: pointer; }
+.shade input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.shade-nail { position: absolute; top: 6px; left: 6px; width: 32px; height: 46px; display: grid; place-items: center; border-radius: 16px; pointer-events: none; transition: transform 200ms ease; }
+.shade-nail svg { width: 26px; height: 42px; fill: var(--swatch); stroke: rgb(245 239 231 / 62%); stroke-width: 1; }
+.shade-name { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); padding: 0 5px; border-radius: 8px; background: var(--shade-chip); color: var(--secondary); font-size: .66rem; font-weight: 600; line-height: 16px; opacity: 0; pointer-events: none; transition: background-color 600ms ease; }
+.shade input:checked ~ .shade-nail { transform: translateY(-6px); }
+.shade input:checked ~ .shade-nail svg { stroke: var(--secondary); stroke-width: 1.6; }
+.shade input:checked ~ .shade-name { opacity: 1; }
+.shade input:focus-visible ~ .shade-nail { outline: 2px solid var(--secondary); outline-offset: 1px; }
+@media (hover: hover) {
+  .shade input:not(:checked):hover ~ .shade-nail { transform: translateY(-3px); }
+}
+.shade-note { clear: both; margin-top: 11px !important; color: var(--primary); font-size: .68rem; line-height: 1.4; }
+
+@media (min-width: 375px) and (max-width: 700px) {
+  .lux-hero-actions { flex-wrap: nowrap; gap: 5px; }
+  .lux-hero-actions .lux-button { padding-inline: .5em; font-size: .7rem; letter-spacing: 0; white-space: nowrap; }
+}
+@media (min-width: 600px) {
+  .lux-hero h1 { font-size: min(19.5cqw, 8.6svh); }
+}
+
+/* Wide screens, and phones held sideways. */
+@media (min-width: 901px), (orientation: landscape) and (max-height: 500px) {
+  .lux-hero { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); grid-template-rows: minmax(0, 1fr); height: 100svh; min-height: 600px; }
+  .shade-photo { grid-area: 1 / 2; height: auto; }
+  .shade-photo::after { z-index: 1; }
+  .shade-panel { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--lux-header-height) + 12px) clamp(20px, 3vw, 48px) 20px max(var(--lux-gutter), calc((100vw - 1280px) / 2)); }
+  .lux-hero h1 { order: 0; }
+  .shade-copy > p { max-width: 36ch; font-size: clamp(1rem, 1.25vw, 1.2rem); }
+  .lux-hero h1 { margin-block: clamp(10px, 2.4svh, 28px) clamp(22px, 4svh, 44px); font-size: min(19.5cqw, 17svh); }
+  .lux-hero h1 path { stroke-width: 3; }
+  .lux-hero-actions { margin-top: 0; }
+  .lux-hero-actions .lux-button { padding-inline: 1.1em; }
+  .shade-row { order: 0; margin: clamp(14px, 3svh, 34px) 0 0; text-align: left; }
+  .shade-list { justify-content: flex-start; gap: clamp(0px, .5vw, 8px); margin-left: -6px; }
+}
+
+/* Desktop has room for bigger swatches. */
+@media (min-width: 901px) {
+  .shade-row { margin-top: clamp(24px, 5svh, 56px); }
+  .shade-row legend { font-size: .85rem; }
+  .shade-list { padding-top: 8px; gap: clamp(0px, .5vw, 8px); margin-left: -8px; }
+  .shade { flex-basis: 52px; height: 76px; }
+  .shade-nail { top: 8px; left: 4px; width: 44px; height: 52px; border-radius: 22px; }
+  .shade-nail svg { width: 37px; height: 46px; }
+  .shade-name { font-size: .72rem; }
+}
+
+/* A phone held sideways is too short for one screen: the text scrolls, the photo still fits the first view. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .lux-hero { height: auto; min-height: 100svh; }
+  .shade-photo { height: 100svh; align-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-hero, .lux-hero h1 path, .shade-nail, .shade-name { transition: none; }
+}

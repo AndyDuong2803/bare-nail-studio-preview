@@ -145,15 +145,15 @@
   syncMotion();
 })();
 (() => {
-  // Silk in the wind: a WebGL copy of the hero photo, displaced only where the mask is light.
+  // Silk in the wind behind "The One Jet": a WebGL copy of the photo, displaced only where the mask is light.
   // The <img> stays underneath, so switching the canvas off is always safe.
-  const hero = document.querySelector('body[data-lux="home"] .lux-hero');
-  const photo = hero?.querySelector(".lux-hero-image img");
+  const jet = document.querySelector('body[data-lux="home"] .lux-jet');
+  const photo = jet?.querySelector(".lux-jet-image img");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (!photo || motion.matches || !("IntersectionObserver" in window) || !("ResizeObserver" in window)) return;
 
   const canvas = document.createElement("canvas");
-  canvas.className = "lux-hero-silk";
+  canvas.className = "lux-jet-silk";
   canvas.setAttribute("aria-hidden", "true");
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
   if (!gl) return;
@@ -238,7 +238,7 @@
   const pointer = { x: 0, y: 0, strength: 0, target: 0 };
 
   const layout = () => {
-    const width = hero.clientWidth, height = hero.clientHeight;
+    const width = jet.clientWidth, height = jet.clientHeight;
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
@@ -318,19 +318,20 @@
     }
   };
 
-  hero.querySelector(".lux-hero-image").after(canvas);
-  new ResizeObserver(() => { if (ready) { layout(); draw(); } }).observe(hero);
-  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(hero);
+  jet.querySelector(".lux-jet-image").after(canvas);
+  new ResizeObserver(() => { if (ready) { layout(); draw(); } }).observe(jet);
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(jet);
   document.addEventListener("visibilitychange", sync);
   motion.addEventListener("change", () => { if (motion.matches) stop(); });
   canvas.addEventListener("webglcontextlost", stop);
-  hero.addEventListener("pointermove", (event) => {
+  jet.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
-    const box = hero.getBoundingClientRect();
+    const box = jet.getBoundingClientRect();
     pointer.x = (event.clientX - box.left) / box.width;
     pointer.y = (event.clientY - box.top) / box.height;
     pointer.target = 1;
   }, { passive: true });
   photo.addEventListener("load", () => { if (!stopped) load(); });
-  if (photo.complete) load();
+  // The photo is lazy: until it arrives the load listener above takes care of it.
+  if (photo.complete && photo.naturalWidth) load();
 })();
