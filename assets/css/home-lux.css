@@ -1,3 +1,72 @@
+.lux-hero {
+  /* The fallback font is wider than Judson; keep the first frame inside the screen. */
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: clip;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  padding: calc(var(--lux-header-height) + 20px) 0 clamp(32px, 5.3vh, 60px);
+}
+
+.lux-hero-image, .lux-hero-image img, .lux-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lux-hero-image { z-index: -2; }
+.lux-hero-image img { object-fit: cover; object-position: center 47%; }
+.lux-hero::before {
+  content: "";
+  background:
+    linear-gradient(to bottom, rgb(11 12 12 / 86%), rgb(11 12 12 / 74%) 78px, transparent 24%, transparent 42%, rgb(11 12 12 / 74%) 68%, rgb(11 12 12 / 84%) 94%),
+    linear-gradient(95deg, rgb(11 12 12 / 12%), transparent 62%);
+}
+
+.lux-hero-inner { container-type: inline-size; }
+.lux-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  padding-bottom: clamp(10px, 1.75vw, 25px);
+}
+
+.lux-hero-top p { max-width: 29ch; font-size: clamp(1rem, 1.45vw, 1.3rem); line-height: 1.4; text-shadow: 0 1px 8px rgb(11 12 12 / 65%); }
+.lux-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lux-hero h1 {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: .12em;
+  color: var(--secondary);
+  font-size: 14.12cqw;
+  line-height: .82;
+  letter-spacing: -.033em;
+  white-space: nowrap;
+}
+
+.lux-hero h1 svg {
+  position: absolute;
+  width: 99%;
+  height: .16em;
+  inset: auto 0 -.22em;
+  overflow: visible;
+}
+
+.lux-hero h1 path { fill: none; stroke: var(--primary); stroke-width: 2.75; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .lux-hero h1 path { animation: lux-ink 900ms ease-out; }
+}
+@keyframes lux-ink {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
 .lux-nail-strip { padding-top: 14px; }
 .lux-strip-track {
   display: flex;
@@ -36,14 +105,7 @@
 .lux-about-copy p + p { margin-top: .9rem; }
 .lux-about-copy p:last-child { max-width: 40ch; border-top: 1px solid var(--lux-rule); margin-top: 1.5rem; padding-top: 1.5rem; }
 
-.lux-jet { position: relative; isolation: isolate; overflow: hidden; color: var(--primary); }
-/* Silk in the wind behind the text: the photo, its WebGL copy, then a dark veil for contrast. */
-.lux-jet-image, .lux-jet-image img, .lux-jet-silk, .lux-jet::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lux-jet-image, .lux-jet-silk { z-index: -2; }
-.lux-jet-image img { object-fit: cover; object-position: center 47%; }
-.lux-jet-silk { opacity: 0; pointer-events: none; transition: opacity 800ms ease; }
-.lux-jet-silk.is-live { opacity: 1; }
-.lux-jet::after { content: ""; z-index: -1; pointer-events: none; background: rgb(11 12 12 / 75%); }
+.lux-jet { color: var(--primary); }
 .lux-jet h2 { margin-bottom: 1.5rem; }
 .lux-jet h2 span { display: block; }
 .lux-jet .lux-kicker { font-family: var(--lux-body); line-height: 1.5; margin-bottom: .75rem; }
@@ -185,7 +247,19 @@
 }
 
 @media (max-width: 700px) {
-  .lux-jet-image img { object-position: center 41%; }
+  .lux-hero { padding-bottom: max(38px, env(safe-area-inset-bottom)); }
+  .lux-hero-image img { object-position: center 41%; }
+  .lux-hero::before { background: linear-gradient(rgb(11 12 12 / 82%), rgb(11 12 12 / 60%) 64px, transparent 20%, transparent 32%, rgb(11 12 12 / 76%) 52%, rgb(11 12 12 / 84%) 100%); }
+  .lux-hero-top { display: grid; gap: 10px; padding-bottom: 20px; }
+  .lux-hero-top p { max-width: 28ch; }
+  .lux-hero-actions { display: grid; grid-template-columns: auto 1fr; gap: 6px; width: fit-content; }
+  .lux-hero-actions a:last-child { grid-column: 1 / -1; }
+  .lux-hero h1 { display: block; font-size: 19.5cqw; line-height: .74; letter-spacing: -.046em; }
+  .lux-hero h1 span { display: block; }
+  .lux-hero h1 span:first-child { font-size: 1.79em; line-height: .80; }
+  .lux-hero h1 span + span { margin-top: .14em; }
+  .lux-hero h1 svg { width: 83%; bottom: -.23em; }
+  .lux-hero h1 path { stroke-width: 5; }
 
   .lux-nail-strip { padding-top: 8px; }
   .lux-strip-track { gap: 6px; }
@@ -215,4 +289,12 @@
   .lux-gallery-grid .lux-gallery-tile:is(:nth-child(1), :nth-child(8)) { grid-column: span 2; }
 }
 
-@media (prefers-reduced-motion: reduce) { .lux-jet-silk { display: none; } }
+@media (min-width: 375px) and (max-width: 700px) {
+  .lux-hero-actions { display: flex; gap: 5px; width: auto; }
+  .lux-hero-actions .lux-button { padding-inline: .5em; font-size: .7rem; letter-spacing: 0; }
+}
+
+/* Silk canvas sits on the hero photo, under the readability gradient. */
+.lux-hero-silk { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 800ms ease; }
+.lux-hero-silk.is-live { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .lux-hero-silk { display: none; } }

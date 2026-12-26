@@ -10,9 +10,10 @@
     <meta charset="utf-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, user-scalable=yes">
-    <link rel="preload" as="image" href="assets/images/home-lux/shade-red-1080.webp"
-        imagesrcset="assets/images/home-lux/shade-red-480.webp 480w, assets/images/home-lux/shade-red-768.webp 768w, assets/images/home-lux/shade-red-1080.webp 1080w"
-        imagesizes="(min-width: 901px) max(46vw, 75vh), max(100vw, 42vh)">
+    <link rel="preload" as="image" media="(min-width: 701px)" href="assets/images/home-lux/hero-wide-1440.webp"
+        imagesrcset="assets/images/home-lux/hero-wide-960.webp 960w, assets/images/home-lux/hero-wide-1440.webp 1440w, assets/images/home-lux/hero-wide-1920.webp 1920w" imagesizes="100vw">
+    <link rel="preload" as="image" media="(max-width: 700px)" href="assets/images/home-lux/hero-tall-480.webp"
+        imagesrcset="assets/images/home-lux/hero-tall-480.webp 480w, assets/images/home-lux/hero-tall-768.webp 768w, assets/images/home-lux/hero-tall-1080.webp 1080w" imagesizes="100vw">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <link rel="icon" href="assets/images/favicon-faf864c0a9.ico" sizes="any">
     <link rel="icon" href="assets/images/Artboard-1-300x300-aecf28d088.png" type="image/png">
@@ -48,9 +49,7 @@
     <link rel="stylesheet" href="assets/css/bare-runtime-overrides.css?v=giftcard-v4">
     <link rel="stylesheet" href="assets/css/concierge.css?v=insights-v1">
     <link rel="stylesheet" href="assets/css/lux-base.css">
-    <link rel="stylesheet" href="assets/css/home-lux.css?v=shade-v1">
-    <link rel="stylesheet" href="assets/css/shade-studio.css?v=shade-v2">
-    <noscript><style>.shade-row { display: none; }</style></noscript>
+    <link rel="stylesheet" href="assets/css/home-lux.css?v=silk-v1">
 </head>
 
 <body data-lux="home">
@@ -98,40 +97,26 @@
         </nav>
     </header>
     <main>
-        <section class="lux-hero" data-shade="red" aria-labelledby="lux-title">
-            <div class="shade-photo">
-                <img src="assets/images/home-lux/shade-red-1080.webp" srcset="assets/images/home-lux/shade-red-480.webp 480w, assets/images/home-lux/shade-red-768.webp 768w, assets/images/home-lux/shade-red-1080.webp 1080w"
-                     sizes="(min-width: 901px) max(46vw, 75vh), max(100vw, 42vh)" width="1080" height="1440" alt="" fetchpriority="high" decoding="async">
-            </div>
-            <div class="shade-panel">
-                <div class="shade-copy">
+        <section class="lux-hero" aria-labelledby="lux-title">
+            <picture class="lux-hero-image">
+                <source media="(max-width: 700px)" srcset="assets/images/home-lux/hero-tall-480.webp 480w, assets/images/home-lux/hero-tall-768.webp 768w, assets/images/home-lux/hero-tall-1080.webp 1080w" sizes="100vw">
+                <img src="assets/images/home-lux/hero-wide-1440.webp" srcset="assets/images/home-lux/hero-wide-960.webp 960w, assets/images/home-lux/hero-wide-1440.webp 1440w, assets/images/home-lux/hero-wide-1920.webp 1920w"
+                     sizes="100vw" width="1440" height="963" alt="" fetchpriority="high" decoding="async">
+            </picture>
+            <div class="lux-wrap lux-hero-inner">
+                <div class="lux-hero-top">
                     <p>Where Beautiful Artistry &amp; Remarkable Expertise are at your finger tips</p>
-                    <h1 id="lux-title"><span>B.A.R.E</span> <span>Nail Studio</span>
-                        <svg viewBox="0 114 500 36" preserveAspectRatio="none" aria-hidden="true">
-                            <path pathLength="1" d="M7.7,145.6C109,125,299.9,116.2,401,121.3c42.1,2.2,87.6,11.8,87.3,25.7"></path>
-                        </svg>
-                    </h1>
                     <div class="lux-hero-actions">
                         <a class="lux-button" href="https://barenailstudio4180.simplepos.us/new-home" target="_blank" rel="noopener noreferrer">BOOKING</a>
                         <a class="lux-button lux-button-outline" href="services.html">VIEW SERVICES <span aria-hidden="true">↗</span></a>
                         <a class="lux-button lux-button-outline" href="index.html#concierge">FIND YOUR NAIL STYLE</a>
                     </div>
-                    <fieldset class="shade-row">
-                        <legend>Try a shade</legend>
-                        <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="shade-almond" viewBox="0 0 24 40"><path vector-effect="non-scaling-stroke" d="M12 1c7 5 11 14 11 24 0 9-4 14-11 14S1 34 1 25C1 15 5 6 12 1z"/><path d="M6.5 31C5 23 6 15 10 9" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/></symbol></svg>
-                        <div class="shade-list">
-                                <label class="shade" style="--swatch: #a40e22"><input type="radio" name="shade" value="red" autocomplete="off" checked><span class="shade-nail"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><use href="#shade-almond"/></svg></span><span class="shade-name">Red</span></label>
-                                <label class="shade" style="--swatch: #e094a0"><input type="radio" name="shade" value="blush" autocomplete="off"><span class="shade-nail"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><use href="#shade-almond"/></svg></span><span class="shade-name">Blush</span></label>
-                                <label class="shade" style="--swatch: #be8e76"><input type="radio" name="shade" value="nude" autocomplete="off"><span class="shade-nail"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><use href="#shade-almond"/></svg></span><span class="shade-name">Nude</span></label>
-                                <label class="shade" style="--swatch: #622048"><input type="radio" name="shade" value="plum" autocomplete="off"><span class="shade-nail"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><use href="#shade-almond"/></svg></span><span class="shade-name">Plum</span></label>
-                                <label class="shade" style="--swatch: #1a2a62"><input type="radio" name="shade" value="navy" autocomplete="off"><span class="shade-nail"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><use href="#shade-almond"/></svg></span><span class="shade-name">Navy</span></label>
-                                <label class="shade" style="--swatch: #161417"><input type="radio" name="shade" value="black" autocomplete="off"><span class="shade-nail"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><use href="#shade-almond"/></svg></span><span class="shade-name">Black</span></label>
-                                <label class="shade" style="--swatch: #eae6e2"><input type="radio" name="shade" value="white" autocomplete="off"><span class="shade-nail"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><use href="#shade-almond"/></svg></span><span class="shade-name">White</span></label>
-                                <label class="shade" style="--swatch: #186844"><input type="radio" name="shade" value="green" autocomplete="off"><span class="shade-nail"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><use href="#shade-almond"/></svg></span><span class="shade-name">Green</span></label>
-                        </div>
-                        <p class="shade-note">Colors are shown digitally on a photo of our work.</p>
-                    </fieldset>
                 </div>
+                <h1 id="lux-title"><span>B.A.R.E</span> <span>Nail Studio</span>
+                    <svg viewBox="0 114 500 36" preserveAspectRatio="none" aria-hidden="true">
+                        <path pathLength="1" d="M7.7,145.6C109,125,299.9,116.2,401,121.3c42.1,2.2,87.6,11.8,87.3,25.7"></path>
+                    </svg>
+                </h1>
             </div>
         </section>
 
@@ -195,11 +180,6 @@
         </section>
 
         <section class="lux-section lux-jet" aria-labelledby="lux-jet-title">
-            <picture class="lux-jet-image">
-                <source media="(max-width: 700px)" srcset="assets/images/home-lux/hero-tall-480.webp 480w, assets/images/home-lux/hero-tall-768.webp 768w, assets/images/home-lux/hero-tall-1080.webp 1080w" sizes="100vw">
-                <img src="assets/images/home-lux/hero-wide-1440.webp" srcset="assets/images/home-lux/hero-wide-960.webp 960w, assets/images/home-lux/hero-wide-1440.webp 1440w, assets/images/home-lux/hero-wide-1920.webp 1920w"
-                     sizes="100vw" width="1440" height="963" alt="" loading="lazy" decoding="async">
-            </picture>
             <div class="lux-wrap">
                 <h2 id="lux-jet-title"><span class="lux-kicker">Exclusive to Our Salon:</span>
                     <span class="lux-jet-display">“The One Jet”</span>
@@ -462,9 +442,8 @@
     </noscript>
     <script src="assets/js/bare-runtime.js?v=shade-v1" defer></script>
     <script src="assets/js/concierge.js?v=insights-v1" defer></script>
-    <script src="assets/js/gallery-preview.js" defer></script>
+    <script src="assets/js/gallery-preview.js?v=lux-v1" defer></script>
     <script src="assets/js/lux-base.js" defer></script>
-    <script src="assets/js/home-lux.js?v=shade-v1" defer></script>
-    <script src="assets/js/shade-studio.js?v=shade-v3" defer></script>
+    <script src="assets/js/home-lux.js?v=silk-v1" defer></script>
 </body>
 </html>
